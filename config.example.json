@@ -1,0 +1,15 @@
+{
+  "ctaApiKey": "YOUR_CTA_TRAIN_TRACKER_KEY",
+  "ntfy": {
+    "server": "https://ntfy.sh",
+    "topic": "el-buzz-CHANGE-ME-to-something-long-and-random"
+  },
+  "stopId": "CHANGE_ME",
+  "routes": ["Brn"],
+  "walkMinutes": 7,
+  "headsUpMinutes": 12,
+  "pollSeconds": 30,
+  "windows": [
+    { "days": ["Mon", "Tue", "Wed", "Thu", "Fri"], "start": "07:30", "end": "09:15" }
+  ]
+}
