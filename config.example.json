@@ -4,7 +4,7 @@
     "server": "https://ntfy.sh",
     "topic": "el-buzz-CHANGE-ME-to-something-long-and-random"
   },
-  "stopId": "CHANGE_ME",
+  "stopId": "30282",
   "routes": ["Brn"],
   "walkMinutes": 7,
   "headsUpMinutes": 12,

@@ -2,7 +2,7 @@
 
 Buzzes your wrist when it's time to leave for the CTA train.
 
-A tiny zero-dependency Node server polls the [CTA Train Tracker API](https://www.transitchicago.com/developers/) for your stop during your commute windows and pushes two alerts per train via [ntfy](https://ntfy.sh):
+A tiny zero-dependency Python server polls the [CTA Train Tracker API](https://www.transitchicago.com/developers/) for your stop during your commute windows and pushes two alerts per train via [ntfy](https://ntfy.sh):
 
 - **heads-up** — train is `headsUpMinutes` away (default 12)
 - **leave-now** — train is `walkMinutes` away, i.e. leave right now and you'll make it
@@ -19,30 +19,29 @@ With the ntfy app on your iPhone, your Apple Watch taps your wrist automatically
    cp config.example.json config.json
    ```
 
-   Fill in your key, ntfy topic, stop ID, walk time, and alert windows (24h, Chicago time).
+   Fill in your key and ntfy topic. The example is preconfigured for **Brown Line Irving Park, Loop-bound** (`stopId` 30282; Kimball-bound is 30281). Adjust `walkMinutes` and the alert windows (24h, Chicago time) to your commute.
 
 4. **Run:**
 
    ```sh
-   npm install   # dev tooling only (typescript); no runtime deps
-   npm start
+   python3 -m elbuzz
    ```
 
-Requires Node ≥ 22.18 (`.node-version` pins 24.18.0 for nodenv/mise users).
+Requires Python ≥ 3.9. Stdlib only — nothing to install, no venv needed.
 
 ## Finding your stop ID
 
-Use the **platform-level stop ID** (`stpid`, five digits starting with 3) — it's direction-specific, so you only get alerts for trains going your way. Look yours up in the ["CTA System Information — List of 'L' Stops"](https://data.cityofchicago.org/Transportation/CTA-System-Information-List-of-L-Stops/8pix-ypme) dataset on the Chicago Data Portal (the `STOP_ID` column, with `STOP_NAME` like "Southport (Loop-bound)"). Station-level IDs (`4xxxx`) cover both directions and won't work here.
+Use the **platform-level stop ID** (`stpid`, five digits starting with 3) — it's direction-specific, so you only get alerts for trains going your way. Look yours up in the ["CTA System Information — List of 'L' Stops"](https://data.cityofchicago.org/Transportation/CTA-System-Information-List-of-L-Stops/8pix-ypme) dataset on the Chicago Data Portal (the `STOP_ID` column, with `STOP_NAME` like "Irving Park (Loop-bound)"). Station-level IDs (`4xxxx`) cover both directions and won't work here.
 
 ## Deploying
 
-It's a single long-running process with no inbound ports — run it anywhere Node runs: a Raspberry Pi under `systemd`, a Mac mini under `launchd`, or Fly.io/Railway. Set `CTA_API_KEY` / `NTFY_TOPIC` as env vars to keep secrets out of the config file on shared machines.
+It's a single long-running process with no inbound ports and no dependencies — copy the directory anywhere Python 3.9+ runs and start it: a Raspberry Pi under `systemd` (Python comes preinstalled), a Mac mini under `launchd`, or Fly.io/Railway. Set `CTA_API_KEY` / `NTFY_TOPIC` as env vars to keep secrets out of the config file on shared machines.
 
 ## Development
 
 ```sh
-npm test           # unit tests (node:test)
-npm run typecheck  # tsc
+python3 -m unittest        # unit tests (stdlib unittest)
+python3 -m unittest -v     # verbose
 ```
 
 ## Roadmap
