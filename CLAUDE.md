@@ -39,6 +39,21 @@ Personal CTA "leave now" alerter. A small server polls the CTA Train Tracker API
 - ESM with explicit `.ts` import extensions (required by type stripping); erasable TS syntax only — no enums, namespaces, or constructor parameter properties.
 - No secrets in git: `config.json` is gitignored.
 
+## TODO
+
+Setup (manual, user-only):
+
+- [ ] Apply for a CTA Train Tracker API key (https://www.transitchicago.com/developers/traintrackerapply/)
+- [ ] Install the ntfy iOS app, subscribe to a long random topic, enable time-sensitive notifications
+- [ ] Create `config.json` (stop ID, walk time, windows)
+- [ ] Push repo to GitHub
+
+Phase 1 hardening:
+
+- [ ] First live run during a commute window; sanity-check ETAs against the Train Tracker app / platform signs
+- [ ] Tune `walkMinutes` / `headsUpMinutes` after a week of real use
+- [ ] Deploy somewhere always-on (launchd on a Mac, Raspberry Pi systemd, or Fly.io)
+
 ## Roadmap
 
 1. ✅ **Phase 1:** server → ntfy → iPhone/Apple Watch
