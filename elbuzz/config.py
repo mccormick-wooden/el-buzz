@@ -66,8 +66,8 @@ def _validate(cfg: Config) -> None:
 
     if not cfg.cta_api_key or cfg.cta_api_key.startswith("YOUR_"):
         fail("ctaApiKey missing — apply for a key at https://www.transitchicago.com/developers/traintrackerapply/")
-    # if not cfg.ntfy.server or not cfg.ntfy.topic or "CHANGE" in cfg.ntfy.topic:
-        # fail("ntfy.server and ntfy.topic required — pick a long, unguessable topic name")
+    if not cfg.ntfy.server or not cfg.ntfy.topic or "CHANGE" in cfg.ntfy.topic:
+        fail("ntfy.server and ntfy.topic required — pick a long, unguessable topic name")
     if not _STOP_ID.match(cfg.stop_id):
         fail("stopId must be a 5-digit platform stop ID (30xxx, direction-specific), not a 4xxxx station ID")
     if not cfg.walk_minutes > 0:

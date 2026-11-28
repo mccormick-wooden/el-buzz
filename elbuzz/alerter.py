@@ -37,22 +37,22 @@ class Alerter:
 
         for eta in result.etas:
             live_runs.add(eta.rn)
-            if self._routes and eta.rt not in self._routes:
-                continue
-            if eta.isFlt == "1":  # flagged faulty
-                continue
-            if eta.isSch == "1":  # schedule-based guess, no live train yet
-                continue
+            # if self._routes and eta.rt not in self._routes:
+            #     continue
+            # if eta.isFlt == "1":  # flagged faulty
+            #     continue
+            # if eta.isSch == "1":  # schedule-based guess, no live train yet
+            #     continue
 
             minutes = minutes_between(result.as_of, eta.arrT)
             tier = self._tier_for(minutes)
-            if tier is None:
-                continue
+            # if tier is None:
+            #     continue
 
             sent = self._alerted.setdefault(eta.rn, set())
             # one alert per tier per run; never step back down to heads-up
-            if tier in sent or (tier == HEADS_UP and LEAVE_NOW in sent):
-                continue
+            # if tier in sent or (tier == HEADS_UP and LEAVE_NOW in sent):
+            #     continue
             sent.add(tier)
             alerts.append(Alert(tier=tier, eta=eta, minutes=minutes))
 
