@@ -36,6 +36,7 @@ class ArrivalsResult:
 def fetch_arrivals(api_key: str, stop_id: str) -> ArrivalsResult:
     query = urllib.parse.urlencode({"key": api_key, "stpid": stop_id, "outputType": "JSON"})
     with urllib.request.urlopen(f"{ARRIVALS_URL}?{query}", timeout=30) as res:
+        print(f"cta request res!!!!! {res}")
         body = json.load(res)
 
     ctatt = body.get("ctatt") if isinstance(body, dict) else None
