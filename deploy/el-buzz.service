@@ -1,0 +1,14 @@
+[Unit]
+Description=el-buzz CTA leave-now alerter
+Wants=network-online.target
+After=network-online.target
+
+[Service]
+User=elbuzz
+WorkingDirectory=/opt/el-buzz
+ExecStart=/usr/bin/python3 -m elbuzz
+Restart=always
+RestartSec=10
+
+[Install]
+WantedBy=multi-user.target

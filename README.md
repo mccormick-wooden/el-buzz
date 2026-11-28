@@ -35,7 +35,36 @@ Use the **platform-level stop ID** (`stpid`, five digits starting with 3) — it
 
 ## Deploying
 
-It's a single long-running process with no inbound ports and no dependencies — copy the directory anywhere Python 3.9+ runs and start it: a Raspberry Pi under `systemd` (Python comes preinstalled), a Mac mini under `launchd`, or Fly.io/Railway. Set `CTA_API_KEY` / `NTFY_TOPIC` as env vars to keep secrets out of the config file on shared machines.
+It's a single long-running process with no inbound ports and no dependencies — copy the directory anywhere Python 3.9+ runs and start it. Set `CTA_API_KEY` / `NTFY_TOPIC` as env vars to keep secrets out of the config file on shared machines.
+
+### Raspberry Pi (DietPi)
+
+`deploy/` runs el-buzz under systemd and redeploys automatically: every 5 minutes a timer fetches `origin/main` and, if it moved, runs the tests and restarts the service. A commit that fails tests is rolled back. Deploys wait until no alert window is open, because restarting mid-window forgets which trains already buzzed.
+
+One-time setup, as root:
+
+```sh
+# on the pi
+apt update && apt install -y git
+git clone https://github.com/mccormick-wooden/el-buzz.git /opt/el-buzz
+
+# from your mac
+scp config.json root@<pi>:/opt/el-buzz/config.json
+
+# on the pi
+sh /opt/el-buzz/deploy/install.sh
+```
+
+After that, deploying is `git push` to `main`.
+
+Check that it's running:
+
+```sh
+systemctl status el-buzz                 # "active (running)", plus the "el-buzz: stop ..." startup line
+journalctl -u el-buzz -f                 # during a window: alert lines, and no "poll failed"
+journalctl -u el-buzz-update             # deploy history
+systemctl list-timers el-buzz-update     # when the next update check runs
+```
 
 ## Development
 

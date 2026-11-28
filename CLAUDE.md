@@ -17,6 +17,7 @@ Personal CTA "leave now" alerter. A small server polls the CTA Train Tracker API
 - `elbuzz/notify.py` — ntfy publisher
 - `elbuzz/timeutil.py` — Chicago-local time handling
 - `elbuzz/config.py` — loads/validates `config.json` (gitignored; `config.example.json` is the template). `CTA_API_KEY` and `NTFY_TOPIC` env vars override the file.
+- `deploy/` — Raspberry Pi (DietPi) systemd units. Pull-based: `el-buzz-update.timer` runs `update.sh` every 5 min, which resets to `origin/main`, runs tests, and restarts — but never inside an alert window, since dedupe state is in-memory. Paths assume a checkout at `/opt/el-buzz`.
 
 ## CTA API quirks (important)
 

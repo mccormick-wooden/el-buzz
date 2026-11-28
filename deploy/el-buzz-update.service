@@ -1,0 +1,8 @@
+[Unit]
+Description=Redeploy el-buzz if origin/main moved
+Wants=network-online.target
+After=network-online.target
+
+[Service]
+Type=oneshot
+ExecStart=/bin/sh /opt/el-buzz/deploy/update.sh
